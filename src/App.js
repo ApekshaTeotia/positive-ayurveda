@@ -11,11 +11,11 @@ import Contact from './Components/Contact';
 import Cart from './Components/Cart';
 import SignUp from './Components/SignUp';
 
-const AuthRoute = ({ isAuthenticated, element }) => {
-  return isAuthenticated ? element : <Navigate to='/loginsignup' />;
-};
+// const AuthRoute = ({  element }) => {
+//   return  element ? <Navigate to='/loginsignup' /> : null;
+// };
 
-const AppRoutes = ({ cart, addToCart, removeFromCart, removeFromCartsubtract, isAuthenticated, loading, setIsAuthenticated }) => {
+export const AppRoutes = ({ cart, addToCart, removeFromCart, removeFromCartsubtract, loading }) => {
   const location = useLocation();
   const hideNavbar = ['/signup', '/loginsignup'].includes(location.pathname);
 
@@ -27,20 +27,19 @@ const AppRoutes = ({ cart, addToCart, removeFromCart, removeFromCartsubtract, is
     <>
       {!hideNavbar && <Navbar cart={cart} />}
       <Routes>
-        <Route path='/' element={<AuthRoute isAuthenticated={isAuthenticated} element={<Landingpage />} />} />
+        <Route path='/' element={<Landingpage />} />
         <Route path='/signup' element={<SignUp />} />
-        <Route path='/aboutus' element={<AuthRoute isAuthenticated={isAuthenticated} element={<Aboutus />} />} />
-        <Route path='/shop' element={<AuthRoute isAuthenticated={isAuthenticated} element={<Shop addToCart={addToCart} />} />} />
-        <Route path='/services' element={<AuthRoute isAuthenticated={isAuthenticated} element={<Services />} />} />
-        <Route path='/blog' element={<AuthRoute isAuthenticated={isAuthenticated} element={<Blog />} />} />
-        <Route path='/contact' element={<AuthRoute isAuthenticated={isAuthenticated} element={<Contact />} />} />
+        <Route path='/aboutus' element={<Aboutus />} />
+        <Route path='/shop' element={<Shop addToCart={addToCart} />} />
+        <Route path='/services' element={<Services />} />
+        <Route path='/blog' element={<Blog />} />
+        <Route path='/contact' element={<Contact />} />
         <Route path='/cart' element={<Cart cart={cart} addToCart={addToCart} removeFromCart={removeFromCart} removeFromCartsubtract={removeFromCartsubtract} />} />
-        <Route path='/loginsignup' element={<LoginSignup setIsAuthenticated={setIsAuthenticated} />} />
+        <Route path='/loginsignup' element={<LoginSignup />} />
       </Routes>
     </>
   );
 };
-
 export default function App() {
   const [cart, setCart] = useState([]);
   const [isAuthenticated, setIsAuthenticated] = useState(null);
